@@ -1,45 +1,94 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es" data-l="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Off Center · the marble puzzle</title>
-<meta name="description" content="Off Center · the marble puzzle · by masgo">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<title>Off Center: The Marble Puzzle</title>
+<meta name="description" content="Puzle de bolas minimalista: gira, desliza y agrupa en tres anillos que no paran.">
+<link rel="icon" href="media/icono.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f2ee;--ink:#12294d;--pink:#bd3b7e;--grey:#6d6b68;--line:#dedbd5;--coral:#e2634e;--sage:#86ad93;--gold:#e8b84a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif}
+html[data-l="es"] [lang="en"]:not(html),html[data-l="en"] [lang="es"]:not(html){display:none!important}
+header{display:flex;justify-content:flex-end;max-width:1040px;margin:0 auto;padding:16px 24px 0}
+.lang{display:flex;gap:4px}
+.lang button{font:500 12px Inter,sans-serif;letter-spacing:.08em;border:1px solid var(--line);background:var(--bg);color:var(--grey);border-radius:99px;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+main{max-width:1040px;margin:0 auto;padding:0 24px}
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:start;padding:28px 0 40px}
+.info{padding-top:12px}
+.id{display:flex;align-items:center;gap:22px;margin-bottom:34px}
+.id img{width:clamp(108px,13.5vw,142px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 12px 34px rgba(18,41,77,.14);flex:none}
+h1{font-weight:600;font-size:clamp(32px,5vw,50px);letter-spacing:-.025em;line-height:1.05}
+h1 small{display:block;font-weight:300;font-size:.54em;color:var(--pink);letter-spacing:-.01em;margin-top:6px}
+.by{color:var(--grey);font-size:13px;margin-top:8px;letter-spacing:.04em}
+.lead{font-size:23px;line-height:1.45;margin-bottom:18px}
+.info>p{color:#3d4b63}.info>p.lead{color:var(--ink)}
+.phone{display:flex;flex-direction:column;align-items:center;gap:14px}
+.frame{width:100%;max-width:320px;padding:8px;border-radius:38px;background:var(--ink);box-shadow:0 22px 54px rgba(18,41,77,.2)}
+.trailer{display:block;width:100%;aspect-ratio:664/1289;object-fit:cover;object-position:center;border-radius:30px;background:var(--ink)}
+.snd{font:500 13px Inter,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 16px;cursor:pointer}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.store{display:flex;flex-direction:column;min-width:190px;padding:12px 24px;border-radius:16px;background:var(--ink);color:#fff;text-decoration:none;line-height:1.3}
+.store small{font-size:12px;opacity:.75}.store b{font-size:21px;font-weight:600}
+.store:hover,.store:focus-visible{background:var(--pink)}
+footer{text-align:center;color:var(--grey);font-size:14px;padding:32px 24px 48px;border-top:1px solid var(--line);max-width:1040px;margin:0 auto}
+footer a{color:var(--ink)}
+.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-bottom:14px;font-weight:500}
+@media(max-width:760px){
+.intro{grid-template-columns:1fr;gap:36px;padding:16px 0 36px}
+.info{padding-top:0}
+.frame{max-width:270px}
+.store{flex:1 1 100%}
+}
+</style>
 </head>
 <body>
-<div class="wrap">
-<header class="hero">
-  <svg viewBox="0 0 100 100" role="img" aria-label="Icono de Off Center">
-    <rect width="100" height="100" fill="#f3f2ef"/>
-    <circle cx="50" cy="50" r="30" fill="none" stroke="#ebe9e4" stroke-width="7.5"/>
-    <circle cx="50" cy="50" r="22" fill="none" stroke="#ebe9e4" stroke-width="7.5"/>
-    <circle cx="50" cy="50" r="14" fill="none" stroke="#ebe9e4" stroke-width="7.5"/>
-    <circle cx="50" cy="50" r="8" fill="#ffffff"/>
-    <path d="M50 40.5 A9.5 9.5 0 1 1 41.8 45.25" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
-    <circle cx="50" cy="20" r="3.4" fill="#e2634e"/><circle cx="61.5" cy="22.3" r="3.4" fill="#e2634e"/>
-    <circle cx="71.2" cy="28.8" r="3.4" fill="#e2634e"/><circle cx="76" cy="65" r="3.4" fill="#86ad93"/>
-    <circle cx="39.7" cy="78.2" r="3.4" fill="#e8b84a"/><circle cx="21.8" cy="39.7" r="3.4" fill="#22304f"/>
-    <circle cx="69.1" cy="39" r="3.4" fill="#e8b84a"/><circle cx="57.5" cy="70.7" r="3.4" fill="#22304f"/>
-    <circle cx="29.3" cy="57.5" r="3.4" fill="#e2634e"/><circle cx="57" cy="37.9" r="3.2" fill="#86ad93"/>
-    <circle cx="43" cy="62.1" r="3.2" fill="#e8b84a"/>
-  </svg>
-  <h1>Off Center</h1>
-  <p class="sub">the marble puzzle</p>
-  <p class="by">by masgo</p>
-  <p>Junta bolas del mismo color, gira los anillos y libera el tablero. Entra en modo <strong style="color:var(--mag)">CYBERPUNK</strong> y reta a tus amig@s en batallas en tiempo real.</p>
-  <p lang="en" style="color:var(--grey);font-size:15px">Match marbles of the same color, spin the rings and clear the board. Enter <strong style="color:var(--mag)">CYBERPUNK</strong> mode and challenge your friends in real-time battles.</p>
+<header>
+<div class="lang"><button data-set="es" aria-pressed="true">ES</button><button data-set="en" aria-pressed="false">EN</button></div>
 </header>
-<div class="links">
-  <a href="privacidad.html"><span class="dot" style="background:var(--navy)"></span><div>Política de privacidad<small>Privacy policy</small></div></a>
-  <a href="privacidad.html#condiciones"><span class="dot" style="background:var(--coral)"></span><div>Condiciones de uso<small>Terms of use</small></div></a>
-  <a href="borrar-datos.html"><span class="dot" style="background:var(--sage)"></span><div>Borrar mis datos<small>Delete my data</small></div></a>
-  <a href="mailto:masgogames@gmail.com"><span class="dot" style="background:var(--mustard)"></span><div>Contacto<small>masgogames@gmail.com</small></div></a>
+<main>
+<section class="intro">
+<div class="info">
+<div class="id">
+<img src="media/icono.png" alt="Icono de Off Center" width="142" height="142">
+<div><h1>Off Center<small>The Marble Puzzle</small></h1>
+<p class="by">by masgo</p></div>
 </div>
-<footer>© 2026 masgo · Off Center · <a href="privacidad.html">Privacidad / Privacy</a> · <a href="borrar-datos.html">Borrar datos / Delete data</a>· <a href="../">masgo games</a></footer>
+<p class="lead"><span lang="es">Desliza, gira y agrupa bolas en este puzle minimalista.</span><span lang="en">Slide, spin and match marbles in this minimalist puzzle.</span></p>
+<p><span lang="es">Tres anillos giran alrededor de un reloj central. Junta bolas del mismo color antes de que se acabe el tiempo, despeja el tablero para desatar el modo Cyberpunk y reta a tus amig@s en batallas en tiempo real.</span><span lang="en">Three rings turn around a central clock. Match marbles of the same color before time runs out, clear the board to unleash Cyberpunk mode and challenge your friends in real-time battles.</span></p>
+<div class="stores" id="descargar">
+<a class="store" href="https://play.google.com/store/apps/details?id=com.masgo.offcenter" target="_blank" rel="noopener"><small><span lang="es">Disponible en</span><span lang="en">Get it on</span></small><b>Google Play</b></a>
+<a class="store" href="https://apps.apple.com/app/id6840292928" target="_blank" rel="noopener"><small><span lang="es">Descárgalo en</span><span lang="en">Download on the</span></small><b>App Store</b></a>
 </div>
+</div>
+<div class="phone">
+<div class="frame"><video class="trailer" autoplay muted loop playsinline poster="media/poster_es.jpg" src="media/trailer_es.mp4" aria-label="Tráiler para iPhone"></video></div>
+<button class="snd" aria-pressed="false"><span lang="es">Activar sonido</span><span lang="en">Sound on</span></button>
+</div>
+</section>
+</main>
+<footer>
+<nav class="legal">
+<a lang="es" href="privacidad.html">Política de privacidad</a><a lang="en" href="privacidad.html#english">Privacy policy</a>
+<a lang="es" href="privacidad.html#condiciones">Condiciones de uso</a><a lang="en" href="privacidad.html#english">Terms of use</a>
+<a lang="es" href="borrar-datos.html">Borrar mis datos</a><a lang="en" href="borrar-datos.html#en">Delete my data</a>
+<a lang="es" href="mailto:masgogames@gmail.com?subject=Off%20Center">Soporte</a><a lang="en" href="mailto:masgogames@gmail.com?subject=Off%20Center">Support</a>
+</nav>
+<p><span lang="es">Soporte y contacto</span><span lang="en">Support and contact</span>: <a href="mailto:masgogames@gmail.com">masgogames@gmail.com</a></p>
+<p>© 2026 masgo · <a href="../">masgo games</a></p>
+</footer>
+<script>
+function setL(l){document.documentElement.dataset.l=l;document.documentElement.lang=l;document.querySelectorAll('.lang button[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l))}
+document.querySelectorAll('.lang button[data-set]').forEach(b=>b.onclick=()=>{const l=b.dataset.set;if(l===document.documentElement.dataset.l)return;setL(l);v.poster='media/poster_'+l+'.jpg';v.src='media/trailer_'+l+'.mp4';play()});
+const v=document.querySelector('.trailer'),snd=document.querySelector('.snd');
+function play(){v.play().catch(()=>{v.controls=true})}
+snd.onclick=()=>{v.muted=!v.muted;if(!v.muted)v.currentTime=0;play();snd.setAttribute('aria-pressed',!v.muted);label()};
+function label(){const es=document.documentElement.dataset.l==='es';snd.querySelector('[lang=es]').textContent=v.muted?'Activar sonido':'Quitar sonido';snd.querySelector('[lang=en]').textContent=v.muted?'Sound on':'Sound off'}
+v.muted=true;play();
+</script>
 </body>
 </html>
